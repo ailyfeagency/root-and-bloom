@@ -5,7 +5,7 @@ let user=null,saving=false;
 function draw(message){
  const active=user?.visible,done=user?.items||[];
  $('#personal').textContent=active?user.nickname+' · '+done.length+' of '+boxes.length+' complete':user?'Join this roadmap':'Keep your place';
- state.textContent=message||(active?(done.length===boxes.length?'All done! ':'Saved · ')+'Visible on the public report.':user?'Choose to share progress to start checking items.':'Sign in with your email to save your progress.');
+ state.textContent=message||(active?(done.length===boxes.length?'All done! ':'Saved · ')+'Visible on the public report.':user?'Choose to share progress to start checking items.':'Save progress with an email code. No GitHub account needed.');
  $('#meter').hidden=!active;$('#meter').max=boxes.length;$('#meter').value=done.length;$('#meter').setAttribute('aria-label','Items complete');
  $('#join').hidden=!!active;$('#join').textContent=user?'Join pilot':'Sign in';
  $('#manage').hidden=!user;
