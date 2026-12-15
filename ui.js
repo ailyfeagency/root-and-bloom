@@ -1,5 +1,9 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const icons={
+ earn:'M12 2v20M17 6h-7a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H6',
+ people:'M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4a4 4 0 0 1 0 7m1 4q4 0 4 5',
+ box:'M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 4.5l10 5',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
  link:'M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2',
  up:'M6 18 18 6M7 6h11v11',right:'m9 5 7 7-7 7',down:'m5 9 7 7 7-7',
  switch:'M3 7h17l-4-4m5 14H4l4 4',close:'M6 6l12 12M6 18 18 6',arrow:'M4 12h16m-6-6 6 6-6 6',
@@ -22,14 +26,17 @@ function resource(key,label,ico){
  return ext?'<a class="resource" target="_blank" rel="noopener noreferrer" href="'+ext[1]+'">'+inside+'</a>':'<button class="resource" data-lesson="'+key+'">'+inside+'</button>';
 }
 const list=keys=>keys.map(k=>resource(k)).join('');
+const topics=document.body.dataset.guide==='accounts'?
+ ['sun','people','file','bag','leaf','book','chat','user','people','book','calendar','sun']:
+ ['sun','earn','people','bag','leaf','chat','file'];
 function stepHTML([title,sub,copy,keys,checks,img],i){
  const isBrand=img==='brands', n=i+1, image=img&&!isBrand;
  const welcome=n===1?'<section class="videos" aria-label="Planned videos"><strong>Watch in order</strong><span>Videos pending</span><ol><li>Amber’s welcome</li><li>Our vision at the retreat (10:31)</li></ol></section>':'';
  const cards=isBrand?'<div class="brands">'+brands.map(([b,t,k])=>'<div><h4>'+b+'</h4><p>'+t+'</p>'+list(k)+'</div>').join('')+'</div>':list(keys);
- return '<div class="step" id="s'+n+'"><h3><button class="trigger" aria-controls="panel'+n+'" aria-expanded="'+(n===1)+'"><span class="num">'+n+'</span><span class="stepName">'+title+'<small>'+sub+'</small></span>'+icon('down')+'</button></h3>'+
+ return '<div class="step" data-topic="'+topics[i]+'" id="s'+n+'"><h3><button class="trigger" aria-controls="panel'+n+'" aria-expanded="'+(n===1)+'"><span class="num">'+n+'</span><span class="topic">'+icon(topics[i])+'</span><span class="stepName">'+title+'<small>'+sub+'</small></span>'+icon('down')+'</button></h3>'+
  '<div class="panel" id="panel'+n+'" '+(n===1?'':'hidden')+'><div class="inside '+(image?'photo':'')+'">'+(image?'<img alt="" src="'+base+'assets/'+img+'.webp'+'">':'')+'<div><p>'+copy+'</p>'+welcome+cards+
  '<div class="checks">'+checks.map(c=>'<label><input type="checkbox" disabled aria-describedby="tracking'+n+'">'+c+'</label>').join('')+'</div></div></div>'+
- '<div class="stepShare"><button data-copy="'+n+'" aria-label="Copy step link for step '+n+'">'+icon('link')+'<span>Copy step link</span></button><span class="feedback" role="status"></span></div><div class="next"><span class="tracking" id="tracking'+n+'">'+icon('info')+' Progress tracking is off in this preview.</span>'+(n>1?'<button data-jump="'+(n-1)+'">Previous</button>':'')+'<button data-jump="'+(n<guide.steps.length?n+1:1)+'">'+(n<guide.steps.length?'Next step':'Back to step 1')+icon('arrow')+'</button></div></div></div>';
+ '<div class="stepShare"><button data-copy="'+n+'" aria-label="Copy step link for step '+n+'">'+icon('link')+'<span>Copy step link</span></button><span class="feedback" role="status"></span><button class="askStep" data-ask="'+n+'" aria-haspopup="dialog" aria-label="Ask Amber about step '+n+'">'+icon('chat')+' Ask Amber</button></div><div class="next"><span class="tracking" id="tracking'+n+'">'+icon('info')+' Progress tracking is off in this preview.</span>'+(n>1?'<button data-jump="'+(n-1)+'">Previous</button>':'')+'<button data-jump="'+(n<guide.steps.length?n+1:1)+'">'+(n<guide.steps.length?'Next step':'Back to step 1')+icon('arrow')+'</button></div></div></div>';
 }
 function render(){
  guide.steps.forEach(([title],i)=>$('#pick').add(new Option((i+1)+' · '+title,String(i+1))));
@@ -127,5 +134,5 @@ $('#go').onclick=()=>{
 };
 render();
 window.addEventListener('hashchange',openFragment);
-window.addEventListener('load',openFragment);
+openFragment();
 

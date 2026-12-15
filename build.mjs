@@ -2,8 +2,9 @@ import { copyFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
-const shared = ['index.html', 'theme.css', 'resources.js', 'guides.js', 'ui.js'];
+const shared = ['index.html', 'theme.css', 'resources.js', 'guides.js', 'ui.js', 'amber.js', 'garden.css'];
 const assets = [
+  'amber-avatar.jpg', 'amber-pose-wave.png', 'amber-pose-point.png',
   'cormorantgaramond-OFL.txt', 'dmsans-OFL.txt',
   'cormorantgaramond.woff2', 'dmsans.woff2',
   'independent-visionary-640.webp', 'logo-emblem.svg',
