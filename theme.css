@@ -1,5 +1,5 @@
-@font-face{font-family:Bloom;src:url("assets/cormorantgaramond.woff2");font-weight:400 700}
-@font-face{font-family:DM;src:url("assets/dmsans.woff2");font-weight:400 700}
+@font-face{font-family:Bloom;src:url("cormorantgaramond.woff2");font-weight:400 700}
+@font-face{font-family:DM;src:url("dmsans.woff2");font-weight:400 700}
 :root{--green:#193f2a;--moss:#4b623c;--paper:#fcfaf5;--rule:#dadccd;--sage:#eff2e6;--serif:Bloom,Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

@@ -1,0 +1,27 @@
+{
+  "name": "root-bloom-pilot",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ACCESS_AUD": "28d98bc21efa08412eb637d9217020f44106068e3a300bcf492683063724a67d"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "root-bloom-pilot",
+      "database_id": "d80586b5-fd75-4fae-9d29-e17964338cdb"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PILOT_RATE",
+      "namespace_id": "73415892",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    }
+  ]
+}

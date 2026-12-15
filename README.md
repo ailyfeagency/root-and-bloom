@@ -1,21 +1,22 @@
 # Root & Bloom Salon Source
 
-Phase 1 review prototype for Bloom Ambassadors (7 steps) and Account Coordinators & Managers (12 steps). Each guide includes a searchable library, role-specific shortcuts and links to individual steps. Review tabs let a reviewer see both roles.
+[Ambassador](https://ailyfeagency.github.io/root-and-bloom/) · [Accounts](https://ailyfeagency.github.io/root-and-bloom/accounts.html) · [Public pilot report](https://ailyfeagency.github.io/root-and-bloom/admin.html)
 
-## Build and preview
+GitHub Pages serves the main branch root. All files here are public. The Cloudflare Worker runs independently. It uses Cloudflare Access email PINs for the login route and D1 for shared progress. The roster refreshes every 15 seconds. No email addresses appear in the public report. Each participant explicitly joins each roadmap. Manage → Leave this report hides that roadmap while keeping saved items.
 
-Start in a fresh checkout with Node.js 18+ and Python 3. The build requires no package installation, keys or network connection.
+## Development
 
-```sh
-node build.mjs
-python -m http.server 8080 --bind 127.0.0.1 --directory dist
-```
+Use Node 22. Run `node build.mjs` to produce a flat static copy in a fresh dist directory. For Worker development install the pinned packages with `npm install`, then use `npx wrangler d1 execute DB --local --file schema.sql` once on an empty local database and `npx wrangler dev --local`. Use `npx wrangler deploy --dry-run` to validate. Local tests need a separate application origin, API URL, test database and Access configuration. Never reuse production credentials in a test. Opening a local HTML copy alone cannot establish an authenticated session.
 
-Open http://127.0.0.1:8080/ and http://127.0.0.1:8080/accounts/. The build maps accounts.html to accounts/index.html and groups shared assets in assets/. Publish only the newly built dist directory to the approved review host. The guides also work in a subdirectory with a trailing slash. Keep the agency homepage separate.
+## Deployment boundaries
+
+Publishing to main only updates the frontend. Deploy the Worker separately using the authorized Cloudflare account. The Access policy must cover /login and require the email PIN provider. Worker audience and database binding identifiers are public configuration. Keep tokens and secrets outside this repository. Do not reapply the initialization SQL to a populated database. Freeze existing item keys in catalog.js and update guide text separately. The server derives ownership from verified identity and never accepts a participant ID from the client. Session access lasts one hour in the current tab. Sign out before sharing a device.
+
+The report is deliberately public for this pilot. Anyone with the URL can read shared names, checklist items and timestamps. Use an alias. Existing public copies cannot be recalled. Restrict both the report API and the admin page before handling confidential records. Manager assignment and automatic email alerts are outside this pilot.
 
 ## Editing the guides
 
-- Edit shared public destinations once in resources.js. Add a named key in external, then reference that key in the appropriate guides.js step. Keep the step order stable so existing links like /accounts/#step-6 still point to the intended material.
+- Edit shared public destinations once in resources.js. Add a named key in external, then reference that key in the appropriate guides.js step. Keep the step order stable so existing links like /accounts.html#step-6 still point to the intended material.
 - Lessons and brand resources live in resources.js. Treat all content as trusted editorial text that may be rendered as HTML. Keep private invitations, recordings, internal documents and personal data out of public builds.
 - Update both HTML templates for shared navigation changes. Shared behavior is in ui.js and styles in theme.css and garden.css. Keep the font license files with the fonts.
 - Step 1 in both guides reserves two video slots in order, Amber’s welcome followed by the 10:31 retreat vision excerpt. Use approved, shareable edits when available. The site includes neither recording.
@@ -23,7 +24,7 @@ Open http://127.0.0.1:8080/ and http://127.0.0.1:8080/accounts/. The build maps 
 
 ## Smoke test
 
-On desktop and phone, switch guides and count the steps. Check video order and disabled checkboxes. Expand all and collapse all. Search the library for a brand and for Step 1. Open a lesson, close it with Escape and follow a result. Jump to the last step, copy its link and open it in a new tab. Check Previous, Next step and Back to step 1. Test keyboard focus and horizontal overflow.
+On desktop and phone, switch guides and count the steps. Check video order and guest-disabled checkboxes, sign-in, consent and saved progress. Expand all and collapse all. Search the library for a brand and for Step 1. Open a lesson, close it with Escape and follow a result. Jump to the last step, copy its link and open it in a new tab. Check Previous, Next step and Back to step 1. Test keyboard focus and horizontal overflow.
 
 ## Ask Amber
 
@@ -31,7 +32,5 @@ The virtual guide uses Amber’s original Studio artwork and a local topic match
 
 Test referral handoff (Ambassador 7), team lead (Accounts 2), CRM access (Accounts 3), CRM training (Accounts 6), brands (both 5) and an unknown question. Check the motion pause button and the reduced motion preference.
 
-## Data
 
-Phase 1 needs no database. There are no sign-ins, completion writes or alerts. For per-person progress across devices and Lead notifications, first check whether the existing member system can store user, role, assigned Lead and completion time per step. Use an authenticated backend with role checks. Deduplicate notifications by completion event. Add a separate database only if the existing system cannot support that workflow.
 

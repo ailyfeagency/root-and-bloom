@@ -18,7 +18,7 @@ const icons={
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
 all('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon));
 all('a[data-site]').forEach(a=>a.href=external[a.dataset.site][1]);
-const base=document.body.dataset.guide==='accounts'?'../':'./';
+const base='./';
 const guide=guides[document.body.dataset.guide];
 function resource(key,label,ico){
  const ext=external[key], data=ext||lessons[key];
@@ -34,9 +34,9 @@ function stepHTML([title,sub,copy,keys,checks,img],i){
  const welcome=n===1?'<section class="videos" aria-label="Planned videos"><strong>Watch in order</strong><span>Videos pending</span><ol><li>Amber’s welcome</li><li>Our vision at the retreat (10:31)</li></ol></section>':'';
  const cards=isBrand?'<div class="brands">'+brands.map(([b,t,k])=>'<div><h4>'+b+'</h4><p>'+t+'</p>'+list(k)+'</div>').join('')+'</div>':list(keys);
  return '<div class="step" data-topic="'+topics[i]+'" id="s'+n+'"><h3><button class="trigger" aria-controls="panel'+n+'" aria-expanded="'+(n===1)+'"><span class="num">'+n+'</span><span class="topic">'+icon(topics[i])+'</span><span class="stepName">'+title+'<small>'+sub+'</small></span>'+icon('down')+'</button></h3>'+
- '<div class="panel" id="panel'+n+'" '+(n===1?'':'hidden')+'><div class="inside '+(image?'photo':'')+'">'+(image?'<img alt="" src="'+base+'assets/'+img+'.webp'+'">':'')+'<div><p>'+copy+'</p>'+welcome+cards+
- '<div class="checks">'+checks.map(c=>'<label><input type="checkbox" disabled aria-describedby="tracking'+n+'">'+c+'</label>').join('')+'</div></div></div>'+
- '<div class="stepShare"><button data-copy="'+n+'" aria-label="Copy step link for step '+n+'">'+icon('link')+'<span>Copy step link</span></button><span class="feedback" role="status"></span><button class="askStep" data-ask="'+n+'" aria-haspopup="dialog" aria-label="Ask Amber about step '+n+'">'+icon('chat')+' Ask Amber</button></div><div class="next"><span class="tracking" id="tracking'+n+'">'+icon('info')+' Progress tracking is off in this preview.</span>'+(n>1?'<button data-jump="'+(n-1)+'">Previous</button>':'')+'<button data-jump="'+(n<guide.steps.length?n+1:1)+'">'+(n<guide.steps.length?'Next step':'Back to step 1')+icon('arrow')+'</button></div></div></div>';
+ '<div class="panel" id="panel'+n+'" '+(n===1?'':'hidden')+'><div class="inside '+(image?'photo':'')+'">'+(image?'<img alt="" src="'+base+''+img+'.webp'+'">':'')+'<div><p>'+copy+'</p>'+welcome+cards+
+ '<div class="checks">'+checks.map((c,j)=>'<label><input type="checkbox" data-key="'+itemKeys[document.body.dataset.guide][i][j]+'" disabled aria-describedby="tracking'+n+'">'+c+'</label>').join('')+'</div></div></div>'+
+ '<div class="stepShare"><button data-copy="'+n+'" aria-label="Copy step link for step '+n+'">'+icon('link')+'<span>Copy step link</span></button><span class="feedback" role="status"></span><button class="askStep" data-ask="'+n+'" aria-haspopup="dialog" aria-label="Ask Amber about step '+n+'">'+icon('chat')+' Ask Amber</button></div><div class="next"><span class="tracking" id="tracking'+n+'">'+icon('info')+' Sign in to save progress.</span>'+(n>1?'<button data-jump="'+(n-1)+'">Previous</button>':'')+'<button data-jump="'+(n<guide.steps.length?n+1:1)+'">'+(n<guide.steps.length?'Next step':'Back to step 1')+icon('arrow')+'</button></div></div></div>';
 }
 function render(){
  guide.steps.forEach(([title],i)=>$('#pick').add(new Option((i+1)+' · '+title,String(i+1))));

@@ -3,16 +3,79 @@
  const pause=$('#motion');
  pause.onclick=()=>{
    const stopped=document.body.classList.toggle('paused');
-   pause.title=stopped?'Play background motion':'Pause background motion';
+   pause.title=stopped?'Resume all motion':'Pause all motion';
+   schedulePose();
    pause.setAttribute('aria-label',pause.title);
  };
+ // Keep the button in one place even when the silhouette changes.
+ const mascot=document.createElement('div');
+ mascot.className='amberFloat';
+ mascot.innerHTML='<button type="button" id="askAmber" data-ask aria-label="Ask Amber, virtual roadmap guide" aria-haspopup="dialog"><span class="poses" aria-hidden="true"></span><span class="askLabel">'+icon('chat')+'Ask Amber</span></button>'+
+ '<button type="button" id="sizeAmber" aria-label="Minimize Amber" title="Minimize Amber" aria-expanded="true" aria-controls="askAmber"></button>';
+ $('main').before(mascot);
+ const poses=['wave','welcome','point','book','thumbsup','armscrossed'].map((name,i)=>{
+   const img=new Image();
+   img.alt='';
+   img.dataset.pose=name;
+   img.src=base+'amber-pose-'+name+'.png';
+   img.classList.toggle('show',i===0);
+   $('.poses').append(img);
+   return img;
+ });
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let poseIndex=0, poseTimer;
+ function idle(){
+   return document.hidden||reduce.matches||document.body.classList.contains('paused')||
+      mascot.classList.contains('small')||(matchMedia('(hover:hover)').matches&&mascot.matches(':hover'))||mascot.matches(':focus-visible')||!!mascot.querySelector(':focus-visible')||!!$('dialog[open]');
+ }
+ function schedulePose(){
+   clearTimeout(poseTimer);
+   if(idle())return;
+   poseTimer=setTimeout(()=>{
+     if(idle())return;
+     const next=(poseIndex+1)%poses.length;
+     if(poses[next].complete&&poses[next].naturalWidth){
+       poses[poseIndex].classList.remove('show');
+       poses[next].classList.add('show');
+       poseIndex=next;
+     }
+     schedulePose();
+   },4800);
+ }
+ const mobile=matchMedia('(max-width:880px)');
+ let manual=false;
+ function adjust(){
+  if(manual)return;
+  const small=mobile.matches&&$('#steps').getBoundingClientRect().top<innerHeight*.6;
+  if(mascot.classList.contains('small')!==small)resize.click();
+ }
+ const resize=$('#sizeAmber');
+ resize.onclick=e=>{
+   if(e.isTrusted)manual=true;
+   const small=mascot.classList.toggle('small');
+   resize.title=small?'Show full Amber':'Minimize Amber';
+   resize.setAttribute('aria-label',resize.title);
+   resize.setAttribute('aria-expanded',String(!small));
+   schedulePose();
+ };
+ window.addEventListener('scroll',adjust,{passive:true});
+ window.addEventListener('resize',adjust);
+ adjust();
+ mascot.addEventListener('pointerenter',schedulePose);
+ mascot.addEventListener('pointerleave',schedulePose);
+ mascot.addEventListener('focusin',schedulePose);
+ mascot.addEventListener('focusout',()=>queueMicrotask(schedulePose));
+ reduce.addEventListener('change',schedulePose);
+ document.addEventListener('visibilitychange',schedulePose);
+ new MutationObserver(schedulePose).observe(document.body,{attributes:true,subtree:true,attributeFilter:['open']});
+ schedulePose();
  const A='ambassador', C='accounts', role=document.body.dataset.guide;
  const title=r=>r===A?'Ambassador':'Accounts';
- const path=r=>base+(r===A?'':'accounts/');
+ const path=r=>base+(r===A?'':'accounts.html');
  const dialog=document.createElement('dialog');
  dialog.id='amber';
  dialog.setAttribute('aria-labelledby','amberTitle');
- dialog.innerHTML='<div class="dialogBody"><div class="askHead"><img src="'+base+'assets/amber-pose-point.png" alt=""><div><h2 id="amberTitle">Ask Amber</h2><span>Virtual roadmap guide</span></div><button class="close" data-act="close" aria-label="Close Ask Amber">'+icon('close')+'</button></div>'+
+ dialog.innerHTML='<div class="dialogBody"><div class="askHead"><img src="'+base+'amber-pose-point.png" alt=""><div><h2 id="amberTitle">Ask Amber</h2><span>Virtual roadmap guide</span></div><button class="close" data-act="close" aria-label="Close Ask Amber">'+icon('close')+'</button></div>'+
  '<div class="askMain"><div id="reply" role="status" aria-atomic="true"></div><div id="suggestions"></div></div>'+
  '<div class="askFoot"><div class="askField"><input id="question" type="text" maxlength="240" aria-label="Ask about a roadmap" placeholder="Ask a question…" autocomplete="off" spellcheck="false"><button id="askNow" aria-label="Ask question">'+icon('arrow')+'</button></div><p>Answers come from the two guides. Keep client details private.</p><a href="'+external.contact[1]+'" target="_blank" rel="noopener noreferrer">Contact the Root &amp; Bloom team '+icon('up')+'</a></div></div>';
  document.body.append(dialog);
@@ -52,7 +115,7 @@
 
    if(/\b(apply|application|sign up|signup|join|enroll|become|register)\b/.test(q)&&(/\b(ambassador\w*|program|root (and )?bloom)\b/.test(q)||/^(how (can|do) i )?(sign up|apply|join)$/.test(q))&&!/\b(team|calls?|events?|webinar|classes?|course|coordinator|meeting)\b/.test(q))return at(1,'Contact Root & Bloom to ask about joining and the current requirements. This preview explains the role and does not enroll you.','apply',A);
    if(/\b(welcome video\w*|video\w*|10 31|clip|recording|vision)\b/.test(q))return at(1,'Step 1 lists Amber’s welcome first, followed by the 10:31 retreat vision excerpt. Both are pending, so you can start with the written welcome.','video');
-   if(/\b(progress|checkbox\w*|check off|mark complete|save my place|track\w* (my )?(steps|completion)|is this saved)\b/.test(q)&&!/\b(crm|orders?|referrals?|leads?|activity)\b/.test(q))return at(0,'Progress tracking is off in this preview. Use “Copy step link” under any open step and save the link to return there.');
+   if(/\b(progress|checkbox\w*|check off|mark complete|save my place|track\w* (my )?(steps|completion)|is this saved)\b/.test(q)&&!/\b(crm|orders?|referrals?|leads?|activity)\b/.test(q))return at(0,'Sign in above the first step to save your checklist. Join the pilot with a display name. Anyone with the report link can see your display name and progress. Use Manage to leave the report.');
    const number=q.match(/\b(?:step|section|part)\s*(\d+)\b|^(\d+)$/);
    if(number)return overview(Number(number[1]||number[2]));
    if(/\b(what does|role of|responsibilities of) (an? |the |a bloom )?(bloom )?ambassador\b/.test(q))return at(1,'Bloom Ambassadors share what they’ve tried and introduce interested professionals to their Account Manager. Ask permission before making the introduction.','start',A);
