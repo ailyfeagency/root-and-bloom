@@ -1,6 +1,27 @@
 /* The illustrated header and the numbered garden path */
 :root{--forest:#103b30;--sun:#ffc95c;--green:#15392d;--paper:#fffaf1;--sage:#e4efdf;--rule:#bbcbb9;--lift:0 3px 1px #2337141a,0 10px 24px -10px #082e2140}
-body{background:radial-gradient(ellipse at 93% 12%,#ffedc6,transparent 42%),linear-gradient(125deg,#cdddc7,#e6eddf 50%,#ccdece);background-attachment:fixed}
+/* Soft pools of garden light move behind the content, independent of scroll. */
+body{isolation:isolate;background:#d2e1c7}
+body::before,body::after{
+ content:"";position:fixed;pointer-events:none;z-index:-1;
+}
+body::before{
+ inset:0;
+ background:
+  radial-gradient(ellipse at 9% 6%,#fce29e 0%,transparent 41%),
+  radial-gradient(ellipse at 102% 85%,#75b4a3 0%,transparent 49%),
+  linear-gradient(122deg,#92b89a 2%,#d6e4bf 41%,#f8e6ba 69%,#b6cfaa);
+}
+body::after{
+ inset:-12% -13%;
+ background:
+  radial-gradient(ellipse 30% 46% at 13% 64%,#66a99ecc,transparent),
+  radial-gradient(ellipse 28% 35% at 42% 82%,#ffcf76ad,transparent),
+  radial-gradient(ellipse 32% 45% at 81% 32%,#ffcf77d6,transparent),
+  radial-gradient(ellipse 35% 52% at 62% 9%,#72ad8b96,transparent);
+}
+#roadmap .tools,.note{color:#13392c}
+.note{font-weight:500}
 .review{background:#092e27;gap:18px;padding:6px 10px}
 .tabs a{border-color:transparent;font-size:14px}
 .tabs a[aria-current]{background:#ffcf70;color:#143d2f}
@@ -45,7 +66,8 @@ h1{color:#fffbed;letter-spacing:-.035em;font-size:clamp(43px,5vw,72px);text-shad
 .step,.step:has([aria-expanded=true]){border:1px solid var(--edge);box-shadow:0 3px 0 color-mix(in srgb,var(--edge) 65%,#193125),0 10px 18px -9px #10291e45;margin-bottom:20px;background:#fffdf8;border-radius:15px;scroll-margin-top:24px}
 .step:not(:last-child):before{left:-44px;width:3px;background:#7a977c;bottom:-65px}
 .trigger{justify-content:flex-start;padding:19px 22px;gap:17px;background:linear-gradient(108deg,var(--tint),color-mix(in srgb,var(--tint) 43%,#fff) 85%);color:var(--hot);box-shadow:inset 0 2px #ffffff94}
-.trigger:hover{background:var(--tint)}
+.trigger[aria-expanded=false]{background-color:var(--tint);background-image:linear-gradient(108deg,transparent,#ffffff90 85%)}
+.trigger[aria-expanded=false]:hover{background-color:color-mix(in srgb,var(--tint) 87%,var(--edge))}
 .trigger[aria-expanded=false]:hover>svg{color:white;background:var(--ink)}
 .trigger>svg{margin-left:auto;width:34px;height:34px;padding:7px;background:#ffffffba;border-radius:50%;color:var(--ink)}
 .stepName{font-size:clamp(24px,2.05vw,29px);font-weight:700;line-height:1.07;letter-spacing:-.02em}
@@ -146,10 +168,11 @@ footer{background:#0d332c;color:#fff8e8}
 @media(prefers-reduced-motion:no-preference){
  @keyframes floating{0%,100%{opacity:.05;transform:translate(-7px,18px)}48%{opacity:.95;transform:translate(12px,-18px)}}
  @keyframes sunlight{0%,100%{transform:translate(-7%,3%);opacity:.38}50%{transform:translate(12%,-8%);opacity:.85}}
- .hero:before{content:'';position:absolute;inset:-20%;background:radial-gradient(ellipse at 68% 10%,#facc5f63,transparent 36%);animation:sunlight 14s ease-in-out infinite}
- .pollen i{animation:floating 9s ease-in-out infinite}
+ .hero:before{content:'';position:absolute;inset:-20%;background:radial-gradient(ellipse at 68% 10%,#facc5f63,transparent 36%);animation:sunlight 28s ease-in-out infinite}
+ .pollen i{animation:floating 18s ease-in-out infinite}
  .paused .hero:before,.paused .pollen i{animation-play-state:paused}
- .topic{transition:transform .24s}
+ .trigger{transition:background-color .35s ease}
+ .topic{transition:transform .33s}
  .step:has(.trigger:focus-visible) .topic,.trigger:hover .topic{transform:translateY(-2px)}
 
  @keyframes openStep{from{opacity:.15;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -195,6 +218,41 @@ footer{background:#0d332c;color:#fff8e8}
  .askHead{padding:8px 17px}.askHead img,.askHead span{display:none}.askHead h2{font-size:25px}
  .askHead .close{top:4px;width:35px;height:35px}.askFoot{padding:8px 12px}
  #amber{overflow:auto}.dialogBody{max-height:none}.askMain{overflow:visible;padding:13px}
+}
+/* Keep the hit area under the cursor as the entire card lifts. */
+.step::before{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes gardenLight{
+  0%,100%{transform:translate3d(-8%,-5%,0);opacity:.73}
+  32%{transform:translate3d(2%,7%,0);opacity:.98}
+  66%{transform:translate3d(8%,-4%,0);opacity:.64}
+ }
+ body::after{animation:gardenLight 56s ease-in-out infinite}
+ body.paused::after{animation-play-state:paused}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .step,.meet,.help,.quick{
+  transition:transform .42s cubic-bezier(.2,.7,.24,1),box-shadow .42s ease;
+  transform-origin:50% 0;
+ }
+ .step{transform-origin:-42px 0}
+ @media(max-width:1030px){.step{transform-origin:-35px 0}}
+ @media(max-width:640px){.step{transform-origin:-23px 0}}
+ .step:is(:hover,:has(.trigger:focus-visible)){
+  transform:translateY(-5px);
+ }
+ .step:not(:has([aria-expanded=true])):is(:hover,:has(.trigger:focus-visible)){
+  transform:translateY(-5px) scale(1.01);
+ }
+ .step:is(:hover,:has(.trigger:focus-visible)){
+  box-shadow:0 4px 0 color-mix(in srgb,var(--edge) 69%,#193125),0 18px 29px -10px #0b301e5c;
+ }
+ .meet:is(:hover,:focus-visible),.help:hover,.quick:hover{transform:scale(1.014);box-shadow:0 4px 2px #23371417,0 19px 30px -12px #092d205c}
+ .step:has([aria-expanded=true])::after,.step .trigger[aria-expanded=false]::after{
+  content:"";position:absolute;inset:100% 0 auto;height:7px;pointer-events:none;
+ }
+ .step:has([aria-expanded=true]):hover::after,.trigger[aria-expanded=false]:hover::after{pointer-events:auto}
+
 }
 
 
