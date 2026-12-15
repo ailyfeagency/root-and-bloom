@@ -12,6 +12,21 @@
 .checks label:has(input:enabled){cursor:pointer;padding:4px 0}
 .checks label:has(input:checked){font-weight:650;color:#135439}
 #profile{max-width:min(475px,94vw)}
+#signInReminder{width:min(410px,92vw);box-shadow:0 18px 66px #071b2f47}
+#signInReminder::backdrop{background:#10221dd1;backdrop-filter:blur(3px)}
+#signInReminder .modal{padding:26px}
+.reminderIcon{display:grid;place-items:center;width:42px;height:42px;background:#ffe3a2;color:var(--forest);border-radius:50%;margin-bottom:14px}
+.reminderIcon svg{width:24px;height:24px}
+#reminderTitle{font-size:clamp(27px,7.5vw,32px);margin:0 0 10px}
+#reminderText{font-size:15px;color:var(--green);margin:0 0 19px}
+.reminderActions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.reminderActions button{font-size:15px;font-weight:650;min-height:44px}
+.reminderActions .primary{gap:9px}
+.reminderActions [data-act=close]:hover{text-decoration:underline}
+#signInReminder [role=alert]:not(:empty){margin-top:12px;color:#8a341a}
+[data-guide=accounts] #signInReminder{background:#fbfcff}
+[data-guide=accounts] #signInReminder :is(.close,.reminderIcon){background:#e0e7ff}
+@media(max-width:375px){#signInReminder .modal{padding:20px}.reminderActions{gap:8px 14px}.reminderActions .primary{padding-inline:14px}}
 #profile input[type=text],#nickname,.report input,.report select{display:block;border:1px solid #a1b29b;border-radius:10px;background:white;width:100%;padding:11px 12px;font:inherit;color:inherit;margin:10px 0}
 #profile .consent{display:flex;align-items:center;gap:10px;margin:18px 0}
 .consent input{width:21px;height:21px;accent-color:#15513a;flex:none}

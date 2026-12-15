@@ -13,11 +13,21 @@
  mascot.innerHTML='<button type="button" id="askAmber" data-ask aria-label="Ask Amber, virtual roadmap guide" aria-haspopup="dialog"><span class="poses" aria-hidden="true"></span><span class="askLabel">'+icon('chat')+'Ask Amber</span></button>'+
  '<button type="button" id="sizeAmber" aria-label="Minimize Amber" title="Minimize Amber" aria-expanded="true" aria-controls="askAmber"></button>';
  $('main').before(mascot);
- const poses=['wave','welcome','point','book','thumbsup','armscrossed'].map((name,i)=>{
+ // Alternate the original gestures with full-body poses from the 3 × 2 sheet.
+ const stances=['stride','listen','balance','turn','lean','present'];
+ const poses=['wave','stride','point','present','welcome','balance',
+   'armscrossed','listen','book','lean','thumbsup','turn'].map((name,i)=>{
    const img=new Image();
    img.alt='';
    img.dataset.pose=name;
-   img.src=base+'amber-pose-'+name+'.png';
+   const frame=stances.indexOf(name);
+   if(frame<0)img.src=base+'amber-pose-'+name+'.png';
+   else{
+     img.src=base+'amber-stances.png';
+     img.className='stance';
+     img.style.left=-(frame%3)*100+'%';
+     img.style.top=-Math.floor(frame/3)*100+'%';
+   }
    img.classList.toggle('show',i===0);
    $('.poses').append(img);
    return img;
@@ -33,14 +43,16 @@
    if(idle())return;
    poseTimer=setTimeout(()=>{
      if(idle())return;
-     const next=(poseIndex+1)%poses.length;
-     if(poses[next].complete&&poses[next].naturalWidth){
+     for(let offset=1;offset<poses.length;offset++){
+       const next=(poseIndex+offset)%poses.length;
+       if(!poses[next].complete||!poses[next].naturalWidth)continue;
        poses[poseIndex].classList.remove('show');
        poses[next].classList.add('show');
        poseIndex=next;
+       break;
      }
      schedulePose();
-   },4800);
+   },6800);
  }
  const mobile=matchMedia('(max-width:880px)');
  let manual=false;
@@ -55,7 +67,10 @@
     if(mascot.classList.contains('small')!==small)resize.click();
   }
   mascot.classList.toggle('docked',dock&&!mascot.classList.contains('small'));
-  if(dock)mascot.style.setProperty('--amberBottom',Math.round(innerHeight-bounds.bottom+4)+'px');
+  if(dock){
+    mascot.style.setProperty('--amberBottom',Math.round(innerHeight-bounds.bottom+4)+'px');
+    mascot.style.setProperty('--poseSpace',Math.floor(innerHeight-bounds.top-58)+'px');
+  }
  }
  const resize=$('#sizeAmber');
  resize.onclick=e=>{

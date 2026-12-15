@@ -240,15 +240,16 @@ footer{background:#0d332c;color:#fff8e8}
 
 }
 /* Amber is a transparent foreground cutout. One stationary button spans every pose. */
-:root{--guideHeight:clamp(192px,28vh,278px);--guideWidth:clamp(105px,12vh,123px)}
+:root{--guideHeight:clamp(194px,27vh,260px);--guideWidth:calc(var(--guideHeight) * 374 / 701)}
 .amberFloat{
  position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));
  z-index:8;width:var(--guideWidth);pointer-events:none;
 }
 .amberFloat button{pointer-events:auto}
 #askAmber{display:flex;align-items:center;flex-direction:column;width:100%;border-radius:22px}
-.poses{width:100%;height:var(--guideHeight);display:block;position:relative;filter:drop-shadow(0 6px 5px #08231842)}
+.poses{height:var(--guideHeight);aspect-ratio:374/701;display:block;position:relative;overflow:hidden;filter:drop-shadow(0 6px 5px #08231842)}
 .poses img{position:absolute;inset:0;opacity:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.poses img.stance{width:300%;height:200%;max-width:none;object-fit:fill}
 .poses img.show{opacity:1}
 .askLabel{display:flex;align-items:center;gap:5px;justify-content:center;background:#103b30;color:#fff9e7;box-shadow:0 4px 13px #09271b42;border:1px solid #ffe3a1;border-radius:30px;padding:8px 9px;font-size:13px;line-height:1.3;font-weight:650;position:relative;white-space:nowrap;margin-top:-3px}
 .askLabel svg{width:16px;height:16px;color:#ffda83}
@@ -258,11 +259,11 @@ footer{background:#0d332c;color:#fff8e8}
 .amberFloat.small{width:52px}
 .amberFloat.small #sizeAmber{top:-18px;right:-6px}
 .amberFloat.small #sizeAmber::after{transform:rotate(90deg)}
-.small .poses{height:52px;background:#174838 url('amber-avatar.jpg') top center/cover;border:2px solid #ffdb8f;border-radius:50%}
+.small .poses{width:100%;height:52px;background:#174838 url('amber-avatar.jpg') top center/cover;border:2px solid #ffdb8f;border-radius:50%}
 .small .poses img,.small .askLabel{display:none}
 body:has(dialog[open]) .amberFloat{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
- .poses img{transition:opacity .32s ease}
+ .poses img{transition:opacity .85s ease-in-out}
  .poses{transition:transform .28s ease}
  #askAmber:hover .poses{transform:translateY(-3px)}
 }
@@ -270,7 +271,7 @@ body:has(dialog[open]) .amberFloat{visibility:hidden}
  .wrap.grid,footer .wrap{width:min(1180px,calc(97% - var(--guideWidth) - 31px));margin-right:max(calc((100% - 1180px)/2),calc(var(--guideWidth) + 25px));margin-left:auto}
 }
 @media(min-width:881px) and (max-width:1030px){
- :root{--guideHeight:200px;--guideWidth:93px}
+ :root{--guideHeight:188px;--guideWidth:100px}
  .wrap.grid{grid-template-columns:minmax(0,1fr) 239px;gap:18px}
  .wrap.grid .tools{display:grid;grid-template-columns:auto 1fr;gap:8px}
  .wrap.grid .tools>*{justify-self:start;margin-left:0}
@@ -281,19 +282,15 @@ body:has(dialog[open]) .amberFloat{visibility:hidden}
  .brands>div+div{margin-top:12px}
 }
 @media(max-width:880px){
- :root{--guideWidth:82px;--guideHeight:110px}
+ :root{--guideWidth:82px;--guideHeight:144px}
  .amberFloat{right:max(9px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
- .poses{overflow:hidden}
- .poses img{height:183px;object-position:top center}
- .askLabel{padding:7px 10px;font-size:12px;margin-top:-6px}
+ .askLabel{padding:7px 10px;font-size:12px;margin-top:-1px}
  .askLabel svg{display:none}
  #sizeAmber{top:-14px;right:-6px;width:27px;height:27px}
  footer .wrap{padding-right:94px;min-height:150px}
 }
 @media(max-height:480px){
- :root{--guideWidth:78px;--guideHeight:86px}
- .poses{overflow:hidden}
- .poses img{height:145px;object-position:top center}
+ :root{--guideWidth:78px;--guideHeight:124px}
  .askLabel{padding:6px 9px;font-size:12px}
  .askLabel svg{display:none}
  #motion{top:12px;bottom:auto}
@@ -390,8 +387,11 @@ footer .managerAccess{padding-block:32px;border-bottom:1px solid #ffffff47;gap:2
 [data-guide=accounts] .askLabel svg{color:inherit}
 [data-guide=accounts] #askAmber:is(:hover,:focus-visible) .askLabel{background:#fff1c9}
 @media(max-width:880px){
- .progressBar{margin-right:88px;min-height:150px}
- .amberFloat.docked{bottom:max(10px,var(--amberBottom),env(safe-area-inset-bottom))}
+ #myProgress{margin-right:88px;min-height:188px}
+ .amberFloat.docked{
+  bottom:max(10px,var(--amberBottom),env(safe-area-inset-bottom));
+  --guideHeight:clamp(74px,var(--poseSpace),144px)
+ }
 }
 [data-guide=accounts] .teamReport{color:#192b4d;background:#d5dcff;box-shadow:0 3px 0 #7c89bd}
 [data-guide=accounts] .teamReport:hover{background:#f1f3ff}
