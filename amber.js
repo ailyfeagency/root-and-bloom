@@ -13,10 +13,9 @@
  mascot.innerHTML='<button type="button" id="askAmber" data-ask aria-label="Ask Amber, virtual roadmap guide" aria-haspopup="dialog"><span class="poses" aria-hidden="true"></span><span class="askLabel">'+icon('chat')+'Ask Amber</span></button>'+
  '<button type="button" id="sizeAmber" aria-label="Minimize Amber" title="Minimize Amber" aria-expanded="true" aria-controls="askAmber"></button>';
  $('main').before(mascot);
- // Alternate the original gestures with full-body poses from the 3 × 2 sheet.
+ // The order here matches the cells of the 3 × 2 pose sheet.
  const stances=['stride','listen','balance','turn','lean','present'];
- const poses=['wave','stride','point','present','welcome','balance',
-   'armscrossed','listen','book','lean','thumbsup','turn'].map((name,i)=>{
+ const poses=['wave','point','welcome','armscrossed','book','thumbsup',...stances].map(name=>{
    const img=new Image();
    img.alt='';
    img.dataset.pose=name;
@@ -28,12 +27,30 @@
      img.style.left=-(frame%3)*100+'%';
      img.style.top=-Math.floor(frame/3)*100+'%';
    }
-   img.classList.toggle('show',i===0);
    $('.poses').append(img);
    return img;
  });
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let poseIndex=0, poseTimer;
+ let currentPose,poseTimer;
+ const seen=new Set();
+ function changePose(){
+   // Pick without replacement, including a different first pose across cycles.
+   const ready=currentPose?poses.filter(img=>img!==currentPose&&img.complete&&img.naturalWidth):poses;
+   if(!ready.length)return;
+   let choices=ready.filter(img=>!seen.has(img));
+   if(!choices.length){seen.clear();choices=ready}
+   currentPose?.classList.remove('show');
+   currentPose=choices[Math.floor(Math.random()*choices.length)];
+   seen.add(currentPose);
+   currentPose.classList.add('show');
+ }
+ // Show a random pose from the first visit, with a fallback for a failed image.
+ changePose();
+ const recover=()=>{if(currentPose.complete&&!currentPose.naturalWidth)changePose()};
+ for(const img of poses){
+   img.addEventListener('error',recover,{once:true});
+   img.addEventListener('load',recover,{once:true});
+ }
  function idle(){
    return document.hidden||reduce.matches||document.body.classList.contains('paused')||
       mascot.classList.contains('small')||(matchMedia('(hover:hover)').matches&&mascot.matches(':hover'))||mascot.matches(':focus-visible')||!!mascot.querySelector(':focus-visible')||!!$('dialog[open]');
@@ -43,14 +60,7 @@
    if(idle())return;
    poseTimer=setTimeout(()=>{
      if(idle())return;
-     for(let offset=1;offset<poses.length;offset++){
-       const next=(poseIndex+offset)%poses.length;
-       if(!poses[next].complete||!poses[next].naturalWidth)continue;
-       poses[poseIndex].classList.remove('show');
-       poses[next].classList.add('show');
-       poseIndex=next;
-       break;
-     }
+     changePose();
      schedulePose();
    },6800);
  }

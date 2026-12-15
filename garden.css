@@ -240,9 +240,9 @@ footer{background:#0d332c;color:#fff8e8}
 
 }
 /* Amber is a transparent foreground cutout. One stationary button spans every pose. */
-:root{--guideHeight:clamp(194px,27vh,260px);--guideWidth:calc(var(--guideHeight) * 374 / 701)}
+:root{--guideHeight:clamp(194px,27vh,260px);--guideWidth:calc(var(--guideHeight) * 374 / 701);--guideInset:max(clamp(28px,2.7vw,46px),env(safe-area-inset-right))}
 .amberFloat{
- position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));
+ position:fixed;right:var(--guideInset);bottom:max(15px,env(safe-area-inset-bottom));
  z-index:8;width:var(--guideWidth);pointer-events:none;
 }
 .amberFloat button{pointer-events:auto}
@@ -268,7 +268,11 @@ body:has(dialog[open]) .amberFloat{visibility:hidden}
  #askAmber:hover .poses{transform:translateY(-3px)}
 }
 @media(min-width:881px){
- .wrap.grid,footer .wrap{width:min(1180px,calc(97% - var(--guideWidth) - 31px));margin-right:max(calc((100% - 1180px)/2),calc(var(--guideWidth) + 25px));margin-left:auto}
+ .wrap.grid,footer .wrap{
+  --guideGutter:calc(var(--guideWidth) + var(--guideInset) + 12px);
+  width:min(1180px,calc(97% - var(--guideGutter) - 6px));
+  margin-right:max(calc((100% - 1180px)/2),var(--guideGutter));margin-left:auto
+ }
 }
 @media(min-width:881px) and (max-width:1030px){
  :root{--guideHeight:188px;--guideWidth:100px}
@@ -282,8 +286,8 @@ body:has(dialog[open]) .amberFloat{visibility:hidden}
  .brands>div+div{margin-top:12px}
 }
 @media(max-width:880px){
- :root{--guideWidth:82px;--guideHeight:144px}
- .amberFloat{right:max(9px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+ :root{--guideWidth:82px;--guideHeight:144px;--guideInset:max(19px,env(safe-area-inset-right))}
+ .amberFloat{bottom:max(10px,env(safe-area-inset-bottom))}
  .askLabel{padding:7px 10px;font-size:12px;margin-top:-1px}
  .askLabel svg{display:none}
  #sizeAmber{top:-14px;right:-6px;width:27px;height:27px}
@@ -387,7 +391,7 @@ footer .managerAccess{padding-block:32px;border-bottom:1px solid #ffffff47;gap:2
 [data-guide=accounts] .askLabel svg{color:inherit}
 [data-guide=accounts] #askAmber:is(:hover,:focus-visible) .askLabel{background:#fff1c9}
 @media(max-width:880px){
- #myProgress{margin-right:88px;min-height:188px}
+ #myProgress{margin-right:calc(79px + var(--guideInset));min-height:188px}
  .amberFloat.docked{
   bottom:max(10px,var(--amberBottom),env(safe-area-inset-bottom));
   --guideHeight:clamp(74px,var(--poseSpace),144px)
