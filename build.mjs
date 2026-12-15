@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const shared = ['index.html', 'theme.css', 'resources.js', 'guides.js', 'ui.js', 'amber.js', 'garden.css','catalog.js','progress.js','admin.js','pilot.css'];
 const assets = [
+  'films.js','films.css','amber-welcome.webp','amber-welcome.mp4','retreat-vision.mp4','amber-welcome.vtt','retreat-vision.vtt',
   'amber-avatar.jpg', 'amber-stances.png', 'amber-pose-wave.png', 'amber-pose-point.png',
   'amber-pose-thumbsup.png', 'amber-pose-welcome.png', 'amber-pose-armscrossed.png', 'amber-pose-book.png',
   'cormorantgaramond-OFL.txt', 'dmsans-OFL.txt',

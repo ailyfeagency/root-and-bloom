@@ -19,7 +19,7 @@ The report is deliberately public for this pilot. Anyone with the URL can read s
 - Edit shared public destinations once in resources.js. Add a named key in external, then reference that key in the appropriate guides.js step. Keep the step order stable so existing links like /accounts.html#step-6 still point to the intended material.
 - Lessons and brand resources live in resources.js. Treat all content as trusted editorial text that may be rendered as HTML. Keep private invitations, recordings, internal documents and personal data out of public builds.
 - Update both HTML templates for shared navigation changes. Shared behavior is in ui.js and styles in theme.css and garden.css. Keep the font license files with the fonts.
-- Step 1 in both guides reserves two video slots in order, Amber’s welcome followed by the 10:31 retreat vision excerpt. Use approved, shareable edits when available. The site includes neither recording.
+- Both hero buttons and Step 1 use films.js for the same two on-demand videos. Only the approved web editions, thumbnail and English captions belong in this checkout. Keep originals, share links and the full retreat private. The retreat excerpt spans 53:19 through 1:03:50 with the slide area framed separately. Serve MP4 with byte ranges and captions as text/vtt.
 - Before a client launch, confirm the final resources and wording, the host and role access on the existing Root & Bloom site. The review tabs do not enforce access control.
 
 ## Smoke test
