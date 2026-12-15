@@ -1,7 +1,7 @@
 // One player serves both guides, the library and the hero. Media is attached only on request.
 const films = [
-  {title:'Amber’s welcome', duration:'1:03', file:'amber-welcome'},
-  {title:'Our vision at the retreat', duration:'10:31', file:'retreat-vision'}
+  {title:'Amber’s Welcome', duration:'1:03', file:'amber-welcome'},
+  {title:'Training Video', duration:'10:31', file:'retreat-vision'}
 ];
 
 function welcomeFilms(){
@@ -13,10 +13,12 @@ function welcomeFilms(){
 
 (() => {
   const hero = document.querySelector('.heroText');
-  hero.insertAdjacentHTML('beforeend', `<button class="heroFilm" data-film="0" aria-haspopup="dialog">
-    <img src="./amber-welcome.webp" alt="" width="42" height="42">
-    <i class="filmPlay" aria-hidden="true"></i>Watch Amber’s welcome <small>1:03</small>
-  </button>`);
+  hero.insertAdjacentHTML('beforeend', `<div class="heroFilms" role="group" aria-label="Step 1 videos">
+    ${films.map(({title,duration},i)=>`<button type="button" class="heroFilm" data-film="${i}" aria-haspopup="dialog" aria-label="Play ${title}, ${duration}">
+      <span class="filmStill"><small>${duration}</small></span>
+      <span class="filmLabel"><i class="filmPlay" aria-hidden="true"></i>${title}</span>
+    </button>`).join('')}
+  </div>`);
   const dialog = document.createElement('dialog');
   dialog.id = 'cinema';
   dialog.setAttribute('aria-labelledby','filmTitle');

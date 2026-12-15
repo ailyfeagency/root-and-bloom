@@ -77,6 +77,11 @@
     if(mascot.classList.contains('small')!==small)resize.click();
   }
   mascot.classList.toggle('docked',dock&&!mascot.classList.contains('small'));
+  // Keep the compact helper away from the video cards and jump menu.
+  const logo=phone&&mascot.classList.contains('small')&&$('.logo').getBoundingClientRect();
+  const besideLogo=!!logo&&logo.top>=8&&logo.left>=74;
+  mascot.classList.toggle('besideLogo',besideLogo);
+  if(besideLogo)mascot.style.setProperty('--logoTop',Math.round(logo.top+(logo.height-42)/2)+'px');
   if(dock){
     mascot.style.setProperty('--amberBottom',Math.round(innerHeight-bounds.bottom+4)+'px');
     mascot.style.setProperty('--poseSpace',Math.floor(innerHeight-bounds.top-58)+'px');
@@ -134,7 +139,7 @@
    const at=(n,answer,key,route=r)=>({n,answer,key,r:route});
    const overview=(n)=>{
     const step=guides[r].steps[n-1];
-    return step?at(n,step[2]+' '+(n===1?'Watch my welcome in the banner or open Step 1 for both videos.':'Start here — '+step[4][0]+'.')):at(0,'The '+title(r)+' roadmap has '+guides[r].steps.length+' steps. Choose a number from 1 to '+guides[r].steps.length+'.');
+    return step?at(n,step[2]+' '+(n===1?'Start with Amber’s Welcome, then play the Training Video. Both are in the banner and Step 1.':'Start here — '+step[4][0]+'.')):at(0,'The '+title(r)+' roadmap has '+guides[r].steps.length+' steps. Choose a number from 1 to '+guides[r].steps.length+'.');
    };
    if(/\b(who are you|are you (real|amber)|real amber|human|bot)\b/.test(q))return at(0,'I’m a virtual guide based on Amber. I can explain the roadmaps and point you to a step. For a personal reply, contact the Root & Bloom team.');
    if(/\b(password|verification code|passcode|private details)\b/.test(q)||/@|\d{3}[- .]\d{3}/.test(text))return at(0,'Keep private details out of this guide. Use the approved team channel for referrals and ask your manager privately about access.');
@@ -150,7 +155,7 @@
    if(payQuestion)return at(2,'Your Account Manager can explain which introductions qualify, when initial and ongoing commissions apply, and how returns affect them. Check the current written agreement for rates and payment dates.','pay',A);
 
    if(/\b(apply|application|sign up|signup|join|enroll|become|register)\b/.test(q)&&(/\b(ambassador\w*|program|root (and )?bloom)\b/.test(q)||/^(how (can|do) i )?(sign up|apply|join)$/.test(q))&&!/\b(team|calls?|events?|webinar|classes?|course|coordinator|meeting)\b/.test(q))return at(1,'Contact Root & Bloom to ask about joining and the current requirements. This preview explains the role and does not enroll you.','apply',A);
-   if(/\b(welcome video\w*|video\w*|10 31|clip|recording|vision)\b/.test(q))return at(1,'Play Amber’s welcome from the banner or Step 1, then choose Our vision at the retreat for the 10:31 excerpt. Both videos have English captions.','video');
+   if(/\b(welcome video\w*|video\w*|10 31|clip|recording|vision)\b/.test(q))return at(1,'Play Amber’s Welcome from the banner or Step 1, then choose Training Video for the 10:31 retreat excerpt. Both videos have English captions.','video');
    if(/\b(progress|checkbox\w*|check off|mark complete|save my place|track\w* (my )?(steps|completion)|is this saved)\b/.test(q)&&!/\b(crm|orders?|referrals?|leads?|activity)\b/.test(q))return at(0,'Sign in above the first step to save your checklist. Join the pilot with a display name. Anyone with the report link can see your display name and progress. Use Manage to leave the report.');
    const number=q.match(/\b(?:step|section|part)\s*(\d+)\b|^(\d+)$/);
    if(number)return overview(Number(number[1]||number[2]));
