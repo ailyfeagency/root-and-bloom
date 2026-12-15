@@ -10,8 +10,8 @@
 <a class="skip" href="#roadmap">Skip to roadmap</a>
 <div class="review"><span>Pilot</span>
 <div class="tabs" role="navigation" aria-label="Choose a roadmap">
-<a href="./" aria-current="page">Bloom Ambassador</a>
-<a href="./accounts.html">Account Coordinator &amp; Manager</a>
+<a href="./" aria-current="page"><span data-icon="sun"></span>Bloom Ambassador</a>
+<a href="./accounts.html"><span data-icon="case"></span>Account Coordinator &amp; Manager</a>
 </div></div>
 <header><div class="wrap bar">
 <a class="logo" href="#top" aria-label="Root and Bloom roadmaps, back to top"><img src="./logo-emblem.svg" alt=""><span>Root &amp; Bloom<small>Salon Source</small></span></a>
@@ -22,7 +22,7 @@
 <div class="wrap grid">
 <section id="roadmap" aria-label="Your roadmap" tabindex="-1">
 <div class="tools"><h2>Your roadmap</h2><span id="count"></span><div class="chooser"><select id="pick" aria-label="Jump to step"><option value="">Jump to step</option></select><span data-icon="down"></span><button id="go" aria-label="Go to selected step" disabled>Go</button></div><button id="expand"></button></div>
-<section class="progressBar" id="myProgress" aria-label="Saved progress"><div><strong id="personal">Your progress</strong><div id="saveState" role="status">Connecting…</div><progress id="meter" hidden></progress></div><div class="actions"><button id="join" class="primary" hidden></button><button id="manage" hidden>Manage</button><a class="adminLink" href="./admin.html">Admin report ↗</a></div></section>
+<section class="progressBar" id="myProgress" aria-label="Saved progress"><div><strong id="personal">Your progress</strong><div id="saveState" role="status">Connecting…</div><progress id="meter" hidden></progress></div><div class="actions"><button id="join" class="primary" hidden></button><button id="manage" hidden>Manage</button></div></section>
 <div id="steps"></div>
 </section>
 <aside>
@@ -34,7 +34,12 @@
 </section>
 <div class="note"><span data-icon="info"></span><p>Browse freely. Sign in to save your checklist. Shops and courses may need their own sign-in.</p></div>
 </aside></div></main>
-<footer><div class="wrap"><span>Root &amp; Bloom Salon Source</span><span>Roadmap pilot</span><a href="#top">Back to top ↑</a></div></footer>
+<footer>
+<section class="managerAccess wrap" aria-labelledby="managerHeading">
+<div class="managerIntro"><span data-icon="report"></span><div><h2 id="managerHeading">For account managers</h2><p>See completed items and next steps for everyone sharing progress in the pilot.</p></div></div>
+<a class="teamReport" href="./admin.html">View team progress <span data-icon="arrow"></span></a>
+</section>
+<div class="wrap credits"><span>Root &amp; Bloom Salon Source</span><span>Roadmap pilot</span><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="library" aria-labelledby="libraryTitle"><div class="modal"><button class="close" aria-label="Close library" data-act="close"><span data-icon="close"></span></button><h2 id="libraryTitle">Resource Library</h2><p id="librole"></p><label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Search resources" placeholder="Search by topic or step…" autofocus></label><div id="results"></div></div></dialog>
 <dialog id="reader" aria-labelledby="lessonTitle"><article class="modal"><button class="close" data-act="close" aria-label="Close guide"><span data-icon="close"></span></button><div id="content"></div></article></dialog>
 <dialog id="profile" aria-labelledby="profileTitle"><article class="modal">

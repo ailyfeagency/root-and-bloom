@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const icons={
+ case:'M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 11l10 3 10-3M12 12v4',
+ report:'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
  earn:'M12 2v20M17 6h-7a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H6',
  people:'M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4a4 4 0 0 1 0 7m1 4q4 0 4 5',
  box:'M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10M7 4.5l10 5',

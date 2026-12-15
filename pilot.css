@@ -6,7 +6,7 @@
 .actions{flex-wrap:wrap;font-weight:650;font-size:14px;gap:16px}
 .primary,#manage,.report .sync button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;background:#164537;color:white;padding:10px 20px;border-radius:40px;font-weight:600;font-size:14px}
 .primary:hover,#manage:hover,.report .sync button:hover{background:#346238}
-.adminLink,#logout,.backlist,.empty a:last-child{text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-size:14px;display:inline-block}
+#logout,.backlist,.empty a:last-child{text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-size:14px;display:inline-block}
 .step.completed .num{background:#15513a;color:white}
 .checks input:enabled,.checks input:checked{appearance:auto;width:19px;height:19px;accent-color:#135439;cursor:pointer}
 .checks label:has(input:enabled){cursor:pointer;padding:4px 0}

@@ -45,9 +45,17 @@
  const mobile=matchMedia('(max-width:880px)');
  let manual=false;
  function adjust(){
-  if(manual)return;
-  const small=mobile.matches&&$('#steps').getBoundingClientRect().top<innerHeight*.6;
-  if(mascot.classList.contains('small')!==small)resize.click();
+  // Leave the sign-in controls clear while Amber is at full height on phones.
+  const bar=$('#myProgress');
+  const phone=mobile.matches;
+  const bounds=bar.getBoundingClientRect();
+  const dock=phone&&bounds.top<innerHeight-122&&bounds.top>=innerHeight*.34;
+  if(!manual){
+    const small=phone&&!dock;
+    if(mascot.classList.contains('small')!==small)resize.click();
+  }
+  mascot.classList.toggle('docked',dock&&!mascot.classList.contains('small'));
+  if(dock)mascot.style.setProperty('--amberBottom',Math.round(innerHeight-bounds.bottom+4)+'px');
  }
  const resize=$('#sizeAmber');
  resize.onclick=e=>{
@@ -56,10 +64,12 @@
    resize.title=small?'Show full Amber':'Minimize Amber';
    resize.setAttribute('aria-label',resize.title);
    resize.setAttribute('aria-expanded',String(!small));
+   if(e.isTrusted)adjust();
    schedulePose();
  };
  window.addEventListener('scroll',adjust,{passive:true});
  window.addEventListener('resize',adjust);
+ new ResizeObserver(adjust).observe($('#myProgress'));
  adjust();
  mascot.addEventListener('pointerenter',schedulePose);
  mascot.addEventListener('pointerleave',schedulePose);
@@ -103,6 +113,7 @@
    };
    if(/\b(who are you|are you (real|amber)|real amber|human|bot)\b/.test(q))return at(0,'I’m a virtual guide based on Amber. I can explain the roadmaps and point you to a step. For a personal reply, contact the Root & Bloom team.');
    if(/\b(password|verification code|passcode|private details)\b/.test(q)||/@|\d{3}[- .]\d{3}/.test(text))return at(0,'Keep private details out of this guide. Use the approved team channel for referrals and ask your manager privately about access.');
+   if(/\b(team progress|team report|progress report|admin(istrator)?( page| report)?|manager dashboard|who (has )?(logged|signed) in|team dashboard|track (my |the )?team)\b/.test(q))return at(0,'Use “View team progress” at the bottom of either roadmap. Choose a display name to see completed items and the next step. This public report only includes people who agree to share.','teamReport');
    // Resolve official titles and clear business intents before matching broad words like pay, lead or save.
    for(const target of [r,r===A?C:A]){
      const idx=guides[target].steps.findIndex(step=>step[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()===q);
@@ -155,6 +166,13 @@
    msg.textContent=result.answer;
    reply.append(msg);
    current=result.r;
+   if(result.key==='teamReport'){
+    const link=document.createElement('a');
+    link.href='./admin.html';
+    link.className='answerLink';
+    link.textContent='View team progress →';
+    reply.append(link);
+   }
    if(result.n){
     const same=current===role;
     const action=document.createElement(same?'button':'a');

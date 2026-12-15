@@ -299,5 +299,125 @@ body:has(dialog[open]) .amberFloat{visibility:hidden}
  #motion{top:12px;bottom:auto}
 }
 
+/* The two training routes share a layout and have distinct visual cues. */
+.tabs a{display:flex;align-items:center;justify-content:center;gap:9px}
+.tabs svg{width:18px;height:18px}
+.tabs a[aria-current]{font-weight:700}
+@media(max-width:600px){.tabs svg{display:none}}
+footer .managerAccess{padding-block:32px;border-bottom:1px solid #ffffff47;gap:24px}
+.managerIntro{display:flex;align-items:center;gap:22px}
+.managerIntro>svg{width:47px;height:47px;padding:3px;color:var(--sun)}
+.managerIntro h2{font-size:clamp(27px,2.6vw,34px);font-weight:650;letter-spacing:-.02em}
+.managerIntro p{font-size:15px;line-height:1.5;margin-top:6px;color:#f5f6f1}
+.teamReport{display:inline-flex;flex:none;justify-content:center;align-items:center;gap:15px;border-radius:10px;background:var(--sun);box-shadow:0 3px 0 #9e691b;color:#163728;font-weight:700;font-size:16px;padding:15px 22px}
+.teamReport:hover{background:#ffdf94;text-decoration:none}
+.teamReport:focus-visible{outline-offset:6px}
+@media(max-width:880px){
+ footer .wrap{min-height:0;padding-right:0}
+ footer .managerAccess{flex-direction:column;align-items:flex-start;gap:18px}
+ footer .credits{min-height:140px;padding-right:85px}
+ .teamReport{margin-left:69px}
+}
+@media(max-width:600px){
+ footer .managerAccess{padding:26px 10px 29px}
+ .managerIntro>svg{display:none}
+ .teamReport{margin:0}
+ footer .credits{padding:23px 10px 35px 54px;min-height:156px;gap:9px}
+}
+
+/* Account training uses a salon education photo and a cooler evening palette. */
+[data-guide=accounts]{
+ --green:#1d2e4b;--forest:#213a61;--rule:#becadb;--sage:#e6eefa;
+ --lift:0 3px 1px #17264c1a,0 10px 24px -10px #16285745;
+ background:#d6e3fa;color:var(--green)
+}
+[data-guide=accounts]::before{
+ background:radial-gradient(ellipse at 9% 6%,#f4ebdb,transparent 42%),
+  radial-gradient(ellipse at 96% 90%,#9db8dc,transparent 50%),
+  linear-gradient(115deg,#90b5dd,#dad8fc 49%,#dde6f9 76%,#a8d5e3)
+}
+[data-guide=accounts]::after{
+ background:radial-gradient(ellipse 32% 44% at 12% 68%,#8ecdcbe0,transparent),
+  radial-gradient(ellipse 36% 50% at 44% 82%,#e5c9e5b3,transparent),
+  radial-gradient(ellipse 32% 44% at 83% 38%,#b0a1ebcc,transparent),
+  radial-gradient(ellipse 30% 52% at 62% 9%,#90aedfcc,transparent)
+}
+[data-guide=accounts] .review,[data-guide=accounts] footer{background:#121f3e}
+[data-guide=accounts] .tabs a[aria-current]{background:#d5dcff;color:#122141}
+[data-guide=accounts] header{background:#fdfcf9}
+[data-guide=accounts] .logo{color:#15392d}
+[data-guide=accounts] nav .active{border-color:#5769ae}
+[data-guide=accounts] .hero{
+ background:radial-gradient(ellipse at 57% 115%,#53659a,transparent 60%),linear-gradient(115deg,#121e3c,#283963 64%,#393264);
+ box-shadow:0 6px 18px #1b214f38
+}
+[data-guide=accounts] .hero::before{background:radial-gradient(ellipse at 41% 20%,#a498e66b,transparent 40%)}
+[data-guide=accounts] .heroText{max-width:53%}
+[data-guide=accounts] .hero .wrap{padding:40px 0}
+[data-guide=accounts] h1{font-size:clamp(40px,4.25vw,63px);max-width:11em;line-height:1;text-wrap:balance}
+[data-guide=accounts] .kicker{color:#ffe0a1;letter-spacing:.11em}
+[data-guide=accounts] .hero p{max-width:30em;color:#f0f4ff;text-wrap:pretty}
+.sessionPhoto{
+ position:absolute;inset:0 0 0 auto;width:min(43%,calc(50% - 98px));overflow:hidden;
+ border-radius:19% 0 0 19%/53% 0 0 53%;border-left:3px solid #efce90;
+ box-shadow:-13px 0 0 #ddcfff1a,-14px 0 0 #ffda9473,-32px 0 0 #c1bfff12
+}
+.sessionPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%;mix-blend-mode:normal;opacity:1}
+.sessionPhoto::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#3124424a,transparent 46%),linear-gradient(0deg,#110f295c,transparent 45%)}
+[data-guide=accounts] .pollen i:nth-child(odd){display:none}
+[data-guide=accounts] :is(#motion,#count,.primary,#manage){background:var(--forest)}
+[data-guide=accounts] #motion:hover,[data-guide=accounts] :is(.primary,#manage):hover{background:#425181}
+[data-guide=accounts] :is(#roadmap .tools,.note,#expand,.inside p,.checks label){color:var(--green)}
+[data-guide=accounts] :is(#saveState,.tracking,.stepName small){color:#40506a}
+[data-guide=accounts] #pick{border-color:#7181a3}
+[data-guide=accounts] #go:disabled{color:#3d4961;background:#ced7eb;border-color:#99a4bd}
+[data-guide=accounts] .progressBar{background:#f9faff;border-color:#95a5c7}
+[data-guide=accounts] .step{--ink:#2f4a7a;--tint:#ccddf7;--edge:#728eb7;--hot:#152649;background:#fff}
+[data-guide=accounts] .step:is([data-topic=people],[data-topic=user],[data-topic=calendar]){--ink:#514b85;--tint:#e1dcfa;--edge:#948bc0;--hot:#302955}
+[data-guide=accounts] .step:is([data-topic=file],[data-topic=book],[data-topic=leaf]){--ink:#24546e;--tint:#c9e7f2;--edge:#739eb4;--hot:#15364b}
+[data-guide=accounts] .step:is([data-topic=bag],[data-topic=chat]){--ink:#754668;--tint:#efd9eb;--edge:#b587a7;--hot:#4b2944}
+[data-guide=accounts] .step:not(:last-child)::before{background:#748eae}
+[data-guide=accounts] .num{border-radius:11px}
+[data-guide=accounts] [aria-expanded=true] :is(.topic,.num){background:#ffe1a2;color:#172a50}
+[data-guide=accounts] .panel .resource,[data-guide=accounts] .answerLink{color:#1f3458;background:#edf2ff;border-color:#c2d0e5}
+[data-guide=accounts] :is(.resource,.contact,.answerLink):is(:hover,:focus-visible){background:#dbe5fc;color:#1f3458}
+[data-guide=accounts] .brands>div,[data-guide=accounts] .askFoot{background:#eef3fb}
+[data-guide=accounts] .quick{background:#fdfdff;border-color:#97aaca}
+[data-guide=accounts] .quick .resource svg:first-child{color:#415991}
+[data-guide=accounts] .quick .resource+.resource{border-color:#cdd7eb}
+[data-guide=accounts] .help,[data-guide=accounts] .askHead{background:linear-gradient(125deg,#1b3153,#464578)}
+[data-guide=accounts] .askLabel{color:#152746;background:#ffe1a2}
+[data-guide=accounts] .askLabel svg{color:inherit}
+[data-guide=accounts] #askAmber:is(:hover,:focus-visible) .askLabel{background:#fff1c9}
+@media(max-width:880px){
+ .progressBar{margin-right:88px;min-height:150px}
+ .amberFloat.docked{bottom:max(10px,var(--amberBottom),env(safe-area-inset-bottom))}
+}
+[data-guide=accounts] .teamReport{color:#192b4d;background:#d5dcff;box-shadow:0 3px 0 #7c89bd}
+[data-guide=accounts] .teamReport:hover{background:#f1f3ff}
+[data-guide=accounts] .managerIntro>svg{color:#d5dcff}
+@media(min-width:1640px){
+ .sessionPhoto{width:calc(50% - 138px)}
+ .sessionPhoto img{object-position:50% 55%}
+}
+@media(max-width:960px){
+ [data-guide=accounts] .heroText{max-width:56%}
+ [data-guide=accounts] .hero .wrap{padding:30px 0}
+ [data-guide=accounts] .kicker{font-size:12px;letter-spacing:.06em;gap:10px}
+ [data-guide=accounts] .kicker::after{width:30px}
+ [data-guide=accounts] .hero p{font-size:16px}
+ .sessionPhoto{width:40%}
+}
+@media(max-width:700px){
+ [data-guide=accounts] .hero .wrap{min-height:0;padding:25px 0 calc(clamp(125px,36vw,190px) + 24px)}
+ [data-guide=accounts] .heroText,[data-guide=accounts] .hero p{max-width:100%}
+ [data-guide=accounts] h1{font-size:clamp(31px,8.3vw,43px);margin:9px 0 11px}
+ [data-guide=accounts] .hero p{font-size:14px;max-width:32em}
+ [data-guide=accounts] .kicker{font-size:11px}
+ .sessionPhoto{inset:auto 0 0;width:100%;height:clamp(125px,36vw,190px);border-radius:0;border:0;border-top:2px solid #e5bd7d;box-shadow:0 -6px 0 #bbb7ed2e}
+ .sessionPhoto img{object-position:50% 55%}
+ [data-guide=accounts] #motion{top:auto;bottom:12px}
+}
+
 
 
