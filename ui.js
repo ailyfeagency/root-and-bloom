@@ -30,7 +30,7 @@ function resource(key,label,ico){
 const list=keys=>keys.map(k=>resource(k)).join('');
 const topics=document.body.dataset.guide==='accounts'?
  ['sun','people','file','bag','leaf','book','chat','user','people','book','calendar','sun']:
- ['sun','earn','people','bag','leaf','chat','file'];
+ ['sun','people','earn','bag','leaf','chat','file'];
 function stepHTML([title,sub,copy,keys,checks,img],i){
  const isBrand=img==='brands', n=i+1, image=img&&!isBrand;
  const welcome=n===1?(typeof welcomeFilms==='function'?welcomeFilms():
