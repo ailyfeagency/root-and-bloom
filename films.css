@@ -51,7 +51,6 @@
 }
 @media(max-width:640px){
   [data-guide=ambassador] .heroText {width:100%}
-  [data-guide=ambassador] .sun {top:38px;bottom:auto}
   [data-guide=ambassador] #motion {top:12px;bottom:auto}
   .filmStill {aspect-ratio:1.8}
 }

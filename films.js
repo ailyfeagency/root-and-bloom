@@ -1,7 +1,7 @@
 // One player serves both guides, the library and the hero. Media is attached only on request.
 const films = [
   {title:'Amber’s Welcome', duration:'1:03', file:'amber-welcome'},
-  {title:'Training Video', duration:'10:31', file:'retreat-vision'}
+  {title:'What’s possible?', duration:'8:27', file:'whats-possible'}
 ];
 
 function welcomeFilms(){

@@ -34,7 +34,7 @@ const topics=document.body.dataset.guide==='accounts'?
 function stepHTML([title,sub,copy,keys,checks,img],i){
  const isBrand=img==='brands', n=i+1, image=img&&!isBrand;
  const welcome=n===1?(typeof welcomeFilms==='function'?welcomeFilms():
-   '<section class="filmList"><strong>Watch in order</strong><p><a href="./amber-welcome.mp4">Amber’s Welcome</a></p><p><a href="./retreat-vision.mp4">Training Video</a></p></section>'):'';
+   '<section class="filmList"><strong>Watch in order</strong><p><a href="./amber-welcome.mp4">Amber’s Welcome</a></p><p><a href="./whats-possible.mp4">What’s possible?</a></p></section>'):'';
  const cards=isBrand?'<div class="brands">'+brands.map(([b,t,k])=>'<div><h4>'+b+'</h4><p>'+t+'</p>'+list(k)+'</div>').join('')+'</div>':list(keys);
  return '<div class="step" data-topic="'+topics[i]+'" id="s'+n+'"><h3><button class="trigger" aria-controls="panel'+n+'" aria-expanded="'+(n===1)+'"><span class="num">'+n+'</span><span class="topic">'+icon(topics[i])+'</span><span class="stepName">'+title+'<small>'+sub+'</small></span>'+icon('down')+'</button></h3>'+
  '<div class="panel" id="panel'+n+'" '+(n===1?'':'hidden')+'><div class="inside '+(image?'photo':'')+'">'+(image?'<img alt="" src="'+base+''+img+'.webp'+'">':'')+'<div><p>'+copy+'</p>'+welcome+cards+
@@ -69,7 +69,7 @@ function search(){
   const found=brands.filter(([brand,desc])=>(brand+' '+desc).toLowerCase().includes(q));
   if(found.length)return '<section><button class="result" data-jump="5">'+name+icon('right')+'</button>'+found.map(([brand,desc,refs])=>'<h4>'+brand+'</h4><p>'+desc+'</p>'+list(refs)).join('')+'</section>';
  }
- const videoMatch=i===0&&(!q||q==='step 1'||(video.textContent+' Amber welcome videos vision retreat').toLowerCase().includes(q));
+ const videoMatch=i===0&&(!q||q==='step 1'||(video.textContent+' Amber welcome videos training video vision retreat Aveda').toLowerCase().replace(/[’']/g,'').includes(q.replace(/[’']/g,'')));
  const matches=keys.filter(k=>[name,sub,copy,...(external[k]||lessons[k]),i===0&&k==='intro'?video.textContent+' Amber welcome video vision retreat':''].join(' ').toLowerCase().includes(q));
  return (matches.length||videoMatch)?'<section><button class="result" data-jump="'+(i+1)+'">'+name+icon('right')+'</button>'+(videoMatch?video.outerHTML:'')+list(matches)+'</section>':''
  }).join('');
