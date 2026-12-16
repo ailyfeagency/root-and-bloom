@@ -39,7 +39,6 @@ progress::-moz-progress-bar{background:#277052}
 #meter{margin:7px 0 0}
 .report{min-height:100vh;background:linear-gradient(125deg,#e5eedc,#f8f4e6 75%);padding-bottom:70px}
 .report .wrap{max-width:1080px}
-.banner{color:#fff9e7;background:url('sunflower.png') no-repeat right 9% center/315px,linear-gradient(100deg,#082f29,#245540 68%,#76823b);padding:39px 0 64px}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#476347}
 .banner .eyebrow{color:#ffda82}
 .banner h1{font-size:clamp(44px,5vw,67px);max-width:none}
@@ -77,13 +76,12 @@ progress::-moz-progress-bar{background:#277052}
 .backlist{display:none}
 .empty{text-align:center;padding:22px 0}.empty img{width:52px;margin-bottom:20px}.empty p{max-width:420px;margin:16px auto 24px}.empty a{display:block;width:fit-content;margin:4px auto}
 @media(max-width:920px){
- .banner{background-size:230px,cover;background-position:right -65px center,center}
  .totals div{padding:14px;align-items:flex-start;flex-direction:column-reverse;font-size:14px;justify-content:flex-end}
  .columns{display:block}.roster{margin-bottom:18px}.backlist{display:block;margin-bottom:10px}
  #rows{max-height:310px}
 }
 @media(max-width:600px){
- .report .bar{justify-content:center}.banner{background-position:right -122px center,center}
+ .report .bar{justify-content:center}
  .banner .eyebrow{font-size:10px;letter-spacing:.1em}.banner p{max-width:76%;font-size:14px}
  .banner h1{font-size:37px}.totals{gap:6px}.totals div{padding:12px;font-size:12px;border-radius:12px}
  .totals strong{font-size:36px}.sync{font-size:12px}.sync button{flex:none}
@@ -91,15 +89,10 @@ progress::-moz-progress-bar{background:#277052}
  .progressBar{padding:15px}.headline h2{font-size:34px}
 }
 .report .item.done{background:#e8f3e4;border:0;border-radius:8px;padding:8px;color:#15442d}
-.banner{position:relative;overflow:hidden;background:linear-gradient(106deg,#082f29,#245540 68%,#76823b)}
+.banner{position:relative;overflow:hidden;color:#fff9e7;padding:39px 0 64px;background:linear-gradient(106deg,#082f29,#245540 68%,#76823b)}
 .banner .wrap{position:relative;z-index:1}
-.banner::before,.banner::after{content:'';position:absolute;top:12%;right:max(5%,calc(50% - 544px));width:365px;aspect-ratio:1;background:radial-gradient(ellipse at 55% 37%,#fff4ba,#eac163);border-radius:50%;box-shadow:0 0 0 14px #ead27f44,0 0 0 27px #eee09633}
-.banner::after{background:url('sunflower.png') no-repeat center 11%/117%;mix-blend-mode:multiply;box-shadow:none}
 .totals{position:relative}
-@media(max-width:1020px){.banner::before,.banner::after{right:-100px;width:335px}}
-@media(max-width:715px){.banner::before,.banner::after{right:-170px;width:305px;top:22%}}
-@media(max-width:530px){.banner::before,.banner::after{right:-212px;top:31%}.banner h1{font-size:clamp(31px,8.8vw,40px)}}
-@media(max-width:359px){.banner::before,.banner::after{right:-246px}}
+@media(max-width:530px){.banner h1{font-size:clamp(31px,8.8vw,40px)}}
 @media(max-width:880px){
  .amberFloat.small{left:max(6px,env(safe-area-inset-left));right:auto;width:42px}
  .small .poses{height:42px}

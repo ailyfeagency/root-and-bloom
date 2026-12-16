@@ -9,7 +9,7 @@ let data=[],current='',signature='',loading=false;
 function detail(r){
  const panel=el('detail');
  if(!r){
-  panel.innerHTML=data.length?'<h2>No matches</h2><p>Try a different name or roadmap.</p>':'<div class="empty"><img src="logo-emblem.svg" alt=""><h2>Ready for your first participant</h2><p>Sign in on a roadmap and choose to share progress. The checklist will appear here as soon as you join.</p><a href="./#myProgress" class="primary">Open Ambassador roadmap →</a><a href="accounts.html#myProgress">Open Accounts roadmap →</a></div>';return
+  panel.innerHTML=data.length?'<h2>No matches</h2><p>Try a different name or roadmap.</p>':'<div class="empty"><img src="sculpted-gold-icon.png" alt=""><h2>Ready for your first participant</h2><p>Sign in on a roadmap and choose to share progress. The checklist will appear here as soon as you join.</p><a href="./#myProgress" class="primary">Open Ambassador roadmap →</a><a href="accounts.html#myProgress">Open Accounts roadmap →</a></div>';return
  }
  const {done,total,percent,next}=stats(r),guide=guides[r.role];
  panel.innerHTML='<button class="backlist">↑ Participants</button><div class="eyebrow">'+guide.name+'</div><div class="headline"><h2></h2><strong>'+percent+'%</strong></div><progress aria-label="Items complete" max="'+total+'" value="'+done+'"></progress><div class="caption">'+done+' of '+total+' items complete · Updated '+date(r.updated)+'</div><div class="nextUp">'+(next<0?'✓ Roadmap complete':'Next up · Step '+(next+1)+'<strong>'+guide.steps[next][0]+'</strong>')+'</div>'+

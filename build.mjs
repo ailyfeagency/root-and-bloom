@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
-const shared = ['index.html', 'theme.css', 'resources.js', 'guides.js', 'ui.js', 'amber.js', 'garden.css','catalog.js','progress.js','admin.js','pilot.css'];
+const shared = ['index.html', 'theme.css', 'brand.css', 'resources.js', 'guides.js', 'ui.js', 'amber.js', 'garden.css','catalog.js','progress.js','admin.js','pilot.css'];
 const assets = [
   'films.js','films.css','amber-welcome.webp','welcome-portrait.webp','amber-welcome.mp4','whats-possible.mp4','amber-welcome.vtt','whats-possible.vtt',
   'amber-avatar.jpg', 'amber-stances.png', 'amber-pose-wave.png', 'amber-pose-point.png',
@@ -12,7 +12,8 @@ const assets = [
   'independent-visionary-640.webp', 'logo-emblem.svg',
   'mission-intentional-foundations.webp', 'mission-transformative-events.webp',
   'partner-natulique.webp', 'philosophy-sunflower-collective-640.webp',
-  'sunflower.png', 'team-faces-behind-the-growth-640.webp'
+  'sunflower.png', 'team-faces-behind-the-growth-640.webp',
+  'sculpted-gold-flower.webp', 'sculpted-gold-roots.webp', 'sculpted-gold-wordmark.webp', 'sculpted-gold-icon.png'
 ];
 const names=[...shared,'accounts.html','admin.html',...assets];
 mkdirSync('dist',{recursive:true});

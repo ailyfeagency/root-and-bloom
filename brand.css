@@ -1,0 +1,16 @@
+.logo{padding-block:5px}
+.logo .brand-plant{width:clamp(46px,5vw,61px);flex:none}
+.logo .brand-wordmark{width:clamp(96px,11.6vw,135px);height:auto;flex:none}
+.brand-plant{display:block;position:relative;aspect-ratio:149 / 204}
+.brand-plant img,.hero .brand-plant img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;opacity:1;mix-blend-mode:normal;pointer-events:none}
+.brand-flower{transform-origin:55.8% 67.35%;filter:contrast(1.13) saturate(1.15) drop-shadow(1.4px 2.25px 1px #33201384)}
+.banner .brand-plant{position:absolute;width:clamp(75px,15vw,143px);top:50%;right:2%;transform:translateY(-50%)}
+.banner p{padding-right:10px}
+@media(prefers-reduced-motion:no-preference){
+  body[data-guide] .brand-flower{animation:sculpted-gold-sway 12s ease-in-out infinite}
+  body.paused .brand-flower{animation-play-state:paused}
+}
+@keyframes sculpted-gold-sway{
+  0%,100%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+}
