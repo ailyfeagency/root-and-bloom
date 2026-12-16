@@ -25,7 +25,8 @@ body::after{
 .review{background:#092e27;gap:18px;padding:6px 10px}
 .tabs a{border-color:transparent;font-size:14px}
 .tabs a[aria-current]{background:#ffcf70;color:#143d2f}
-.bar{min-height:90px}
+.bar{min-height:78px}
+.logo img{height:56px}
 header{box-shadow:0 3px 14px #00160930}
 nav button{display:flex;align-items:center}
 nav .active{border-color:#b67e1c}
@@ -36,7 +37,6 @@ nav .active{border-color:#b67e1c}
 .kicker:after{background:#e3b657}
 .hero p{color:#fbf6e6;text-wrap:pretty;max-width:37em}
 h1{color:#fffbed;letter-spacing:-.035em;font-size:clamp(43px,5vw,72px);text-shadow:0 3px 9px #0b241b44}
-.heroArtwork{position:relative;width:min(27%,238px);margin-inline:auto}
 .pollen{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .pollen i{position:absolute;height:5px;width:5px;border-radius:100%;background:#ffe7a1;opacity:.65;box-shadow:0 0 10px 3px #ffdb7c99}
 .pollen i:nth-child(1){left:59%;top:45%}
@@ -114,11 +114,10 @@ footer{background:#0d332c;color:#fff8e8}
 @media(max-width:640px){
  .review{padding:5px 9px 8px;gap:3px}.review>span{font-size:12px}
  .tabs a{font-size:13px}
- .bar{min-height:0}
+ .bar{min-height:0}.logo img{height:42px}
  .heroText{max-width:100%}
  [data-guide=ambassador] .hero .wrap{display:grid;gap:22px;padding-top:34px}
  [data-guide=ambassador] .heroText :is(h1,p){max-width:none}
- .heroArtwork{width:min(50%,144px);margin-inline:auto}
  .hero .wrap{min-height:214px}
  .kicker{font-size:11px;letter-spacing:.08em}
  .hero p{font-size:14px;max-width:59%}
@@ -351,8 +350,6 @@ footer .managerAccess{padding-block:32px;border-bottom:1px solid #ffffff47;gap:2
 [data-guide=accounts] .hero::before{background:radial-gradient(ellipse at 41% 20%,#a498e66b,transparent 40%)}
 [data-guide=accounts] .heroText{max-width:53%}
 [data-guide=accounts] .hero .wrap{padding:40px 0}
-.heroHeading{display:flex;align-items:center;gap:clamp(9px,2vw,24px)}
-.heroHeading .brand-plant{width:clamp(52px,8.1vw,96px);flex:none}
 [data-guide=accounts] h1{font-size:clamp(36px,4vw,60px);max-width:11em;line-height:1;text-wrap:balance}
 [data-guide=accounts] .kicker{color:#ffe0a1;letter-spacing:.11em}
 [data-guide=accounts] .hero p{max-width:30em;color:#f0f4ff;text-wrap:pretty}

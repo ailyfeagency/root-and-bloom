@@ -1,16 +1,15 @@
-.logo{padding-block:5px}
-.logo .brand-plant{width:clamp(46px,5vw,61px);flex:none}
-.logo .brand-wordmark{width:clamp(96px,11.6vw,135px);height:auto;flex:none}
+.heroArtwork{position:relative;z-index:1;display:grid;grid-template-columns:43% 57%;align-items:center;width:min(32%,320px);flex:none;margin-inline:auto}
 .brand-plant{display:block;position:relative;aspect-ratio:149 / 204}
 .brand-plant img,.hero .brand-plant img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;opacity:1;mix-blend-mode:normal;pointer-events:none}
+.hero .brand-wordmark{position:static;display:block;width:91%;height:auto;max-width:none;margin-left:1%;opacity:1;mix-blend-mode:normal}
 .brand-flower{transform-origin:55.8% 67.35%;filter:contrast(1.13) saturate(1.15) drop-shadow(1.4px 2.25px 1px #33201384)}
 .banner .brand-plant{position:absolute;width:clamp(75px,15vw,143px);top:50%;right:2%;transform:translateY(-50%)}
 .banner p{padding-right:10px}
-@media(prefers-reduced-motion:no-preference){
-  body[data-guide] .brand-flower{animation:sculpted-gold-sway 12s ease-in-out infinite}
-  body.paused .brand-flower{animation-play-state:paused}
+@media(min-width:701px){
+  [data-guide=accounts] .sessionPhoto::after{background:radial-gradient(ellipse at 50% 50%,#10182de6 0%,#14203ac4 35%,transparent 86%),linear-gradient(0deg,#110f2969,transparent 50%)}
 }
-@keyframes sculpted-gold-sway{
-  0%,100%{transform:rotate(-3deg)}
-  50%{transform:rotate(3deg)}
+@media(max-width:700px){
+  .hero .wrap{display:grid;gap:14px}
+  [data-guide] .heroText{max-width:100%;width:100%}
+  .heroArtwork{width:min(68%,210px);justify-self:end;margin:0}
 }
